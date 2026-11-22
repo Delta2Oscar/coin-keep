@@ -1,8 +1,11 @@
-# Coin Keep
+# Backyard to Battlefield
 
-A small original browser game: walk your king, let your squad auto-shoot, collect the gold enemies drop, and spend it on green pads for soldiers, archer towers (upgradable to fire gunners), walls, artillery, fire weapons and keep upgrades that expand your base.
+A small original browser game (formerly "Coin Keep"). It starts in the backyard: lead your crew of neighborhood kids with foam-dart blasters, grab the coins rival kids drop, and spend them on green pads for more kids, treehouse lookouts, box fences, water-balloon launchers, super soakers and blanket-fort upgrades.
+
+At wave 12, years later, the crew are Marines. Same gameplay, new look: guard towers with machine guns, HESCO walls, mortar pits, a sandbagged firebase and hostile fighters. Wave 20 brings sniper nests and howitzers. Wave 25 adds a full perimeter and a Third Platoon. From wave 30 an attack helo flies gun runs with its chin gun and rockets.
 
 Play: https://delta2oscar.github.io/coin-keep/
 
 - Phone: drag anywhere to move. Desktop: WASD / arrow keys or mouse drag. P or Esc pauses.
-- Single self-contained `index.html`, no external assets or network calls. Works offline after the first visit and can be installed from Chrome's menu (Add to Home screen / Install app).
+- Single self-contained `index.html` with procedurally drawn, original art. No external assets or network calls, and no real-world insignia or logos. Works offline after the first visit and can be installed from Chrome's menu (Add to Home screen / Install app).
+- All player-facing names live in the `NAMES` object near the top of the script, so the title and unit names are easy to change.
