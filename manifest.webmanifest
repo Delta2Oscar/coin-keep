@@ -1,6 +1,7 @@
 {
  "name": "Backyard to Battlefield",
- "short_name": "Backyard to Battlefield",
+ "short_name": "B2B",
+ "description": "A backyard tower-defense game that grows up into a Marine firebase defense.",
  "id": "./",
  "start_url": "./",
  "scope": "./",
@@ -8,24 +9,10 @@
  "orientation": "portrait",
  "background_color": "#4d8f3a",
  "theme_color": "#4d8f3a",
+ "categories": ["games"],
  "icons": [
-  {
-   "src": "icon192.png",
-   "sizes": "192x192",
-   "type": "image/png",
-   "purpose": "any"
-  },
-  {
-   "src": "icon512.png",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "any"
-  },
-  {
-   "src": "icon512.png",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "maskable"
-  }
+  {"src": "icon192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+  {"src": "icon512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+  {"src": "icon-maskable512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
  ]
 }
