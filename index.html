@@ -200,7 +200,7 @@ function makeAudio(){
  const A={ctx:null,ready:false,sfx:null,mus:null,duck:null,comp:null,master:null,noise:null,last:{},v:0,lx:0,ly:0,combo:0,comboT:0,phase:'kid',mood:'menu',musicOn:false,timer:0,nextT:0,step:0,bar:0,melody:0,pendPhase:null,paused:false,rot:null,played:{}};
  const mtof=m=>440*Math.pow(2,(m-69)/12);
  const SB=2,MB=.55,clv=v=>Math.max(0,Math.min(1,+v||0));
- A.sfxLevel=()=>SET.sfx&&!A.paused?clv(SET.sfxVol)*SB:0;A.musLevel=()=>SET.music?clv(SET.musVol)*MB:0;
+ A.sfxLevel=()=>SET.sfx?clv(SET.sfxVol)*SB:0;A.musLevel=()=>SET.music?clv(SET.musVol)*MB:0;
  A.lvl={sfx:0,mus:0};A.applyLevels=function(now){if(!A.ctx||!A.sfx)return;const t=A.ctx.currentTime,k=now?.001:.04;A.lvl={sfx:A.sfxLevel(),mus:A.musLevel()};A.sfx.gain.setTargetAtTime(A.lvl.sfx,t,k);A.mus.gain.setTargetAtTime(A.lvl.mus,t,k);};
  A.attach=function(ctx){A.ctx=ctx;const c=ctx;
   const comp=c.createDynamicsCompressor();comp.threshold.value=-16;comp.knee.value=18;comp.ratio.value=5;comp.attack.value=.003;comp.release.value=.2;
