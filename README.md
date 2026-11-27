@@ -16,3 +16,8 @@ Play: https://delta2oscar.github.io/coin-keep/
 - First-run tutorial (skippable, replayable from the menu).
 - Autosave at the end of each wave (`b2b_save_v1`), Continue / New Game (with confirmation) on the title screen.
 - Logo (`logo.jpg`) on the title screen; app icons are the B2B mark without the subtitle (`icon192.png`, `icon512.png`, maskable `icon-maskable512.png`), manifest short_name `B2B`.
+
+## v6 – Bully, truck, supply, platoon collection, QRF finale
+- Backyard giants are a hooded Big Bully (same telegraphed slam). From wave 12 the giant is an insurgent pickup: it drives in, stops at range, aims a red circle, then lobs a satchel. Kill it before it stops to prevent the throw; wrecking it sets off a blast that hurts nearby enemies.
+- Marine-phase loot is supply crates stacked on your back; the counter reads Supply. Backyard loot stays coins / bottle caps. Crew from the Neighborhood Crew, 2nd Platoon and Third Platoon pick up nearby drops and send them to you. Pickup and spend sounds are soft metallic clinks, not arcade beeps.
+- Waves 38–40 bring a QRF / MAGTF finale: strike and stealth fighters, tiltrotors and heavy-lift helos dropping Marines, with the attack helo still on station. Wave 40 ends on a victory screen (Endless mode or title). Aircraft are generic silhouettes and names only (Strike Fighter, Stealth Fighter, Tiltrotor, Heavy-Lift Helo).
