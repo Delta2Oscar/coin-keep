@@ -21,3 +21,7 @@ Play: https://delta2oscar.github.io/coin-keep/
 - Backyard giants are a hooded Big Bully (same telegraphed slam). From wave 12 the giant is an insurgent pickup: it drives in, stops at range, aims a red circle, then lobs a satchel. Kill it before it stops to prevent the throw; wrecking it sets off a blast that hurts nearby enemies.
 - Marine-phase loot is supply crates stacked on your back; the counter reads Supply. Backyard loot stays coins / bottle caps. Crew from the Neighborhood Crew, 2nd Platoon and Third Platoon pick up nearby drops and send them to you. Pickup and spend sounds are soft metallic clinks, not arcade beeps.
 - Waves 38–40 bring a QRF / MAGTF finale: strike and stealth fighters, tiltrotors and heavy-lift helos dropping Marines, with the attack helo still on station. Wave 40 ends on a victory screen (Endless mode or title). Aircraft are generic silhouettes and names only (Strike Fighter, Stealth Fighter, Tiltrotor, Heavy-Lift Helo).
+
+## v7 – QRF fighter art
+- Strike Fighter and Stealth Fighter are now larger top-down planforms: a Navy-grey strike jet with a long nose, bubble canopy, LEX, canted twin tails, twin nozzles, wingtip rails and under-wing stores; a darker faceted stealth jet with a gold-tinted canopy and a single nozzle. Generic names only, no insignia.
+- Both have a moving ground shadow, afterburner glow, a short heat/contrail trail, and bank/roll when turning. Flybys are faster; bomb hits give a brief ground shake. During waves 38–39 the "Wave N cleared!" banner no longer covers the QRF spectacle.
