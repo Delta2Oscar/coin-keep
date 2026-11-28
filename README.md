@@ -25,3 +25,10 @@ Play: https://delta2oscar.github.io/coin-keep/
 ## v7 – QRF fighter art
 - Strike Fighter and Stealth Fighter are now larger top-down planforms: a Navy-grey strike jet with a long nose, bubble canopy, LEX, canted twin tails, twin nozzles, wingtip rails and under-wing stores; a darker faceted stealth jet with a gold-tinted canopy and a single nozzle. Generic names only, no insignia.
 - Both have a moving ground shadow, afterburner glow, a short heat/contrail trail, and bank/roll when turning. Flybys are faster; bomb hits give a brief ground shake. During waves 38–39 the "Wave N cleared!" banner no longer covers the QRF spectacle.
+
+## v8 – Trucks stay in reach, longer Marine ranges
+- Insurgent trucks no longer loiter off the edge of the map. They drive in and park on a ring around the firebase (about 220 world units out), inside the perimeter and in range of your mortars and towers. If they get hung up on a wall they push through. Reloading a mid-wave save snaps any off-map trucks into that ring.
+- Truck satchels deal 45% less damage than before (55% of the old slam) and land a little off-target. The red telegraph is unchanged, so they still look dangerous, but they rarely wipe a squad. Big Bully slams are unchanged.
+- Artillery range is 1000 (was 600), or 1450 / 1650 with Howitzers I / II (was 1150 / 1350). Guard towers: riflemen 570 (was 380), fire gunners 630 (was 420), tower MG 660 (was 440).
+- 1st Platoon / Neighborhood Crew rifles 380 (was 290) and MG 420 (was 320). 2nd and Third Platoon rifles 430 (was 330) and MG 470 (was 360). If anyone in a squad can hit a target, the whole squad fires, so troops at the back of a big blob are not left standing idle.
+- The Attack Helo can target trucks anywhere, including off-screen, even if only one is left. The HUD shows "Ready" when it is not counting down, and the timer no longer sticks at 1s.
