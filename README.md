@@ -1,8 +1,8 @@
 # Backyard to Battlefield
 
-A small original browser game (formerly "Coin Keep"). It starts in the backyard: lead your crew of neighborhood kids with foam-dart blasters, grab the coins rival kids drop, and spend them on green pads for more kids, treehouse lookouts, box fences, water-balloon launchers, super soakers and blanket-fort upgrades.
+A small original browser game (formerly "Coin Keep"). It starts in the backyard: lead your crew of neighborhood kids with foam-dart blasters, grab the coins rival kids drop, and spend them on green pads for more kids, treehouse lookouts, box fences, water-balloon launchers, water blasters and blanket-fort upgrades.
 
-At wave 12, years later, the crew are Marines. Same gameplay, new look: guard towers with machine guns, HESCO walls, mortar pits, a sandbagged firebase and hostile fighters. Wave 20 brings sniper nests and howitzers. Wave 25 adds a full perimeter and a Third Platoon. From wave 30 an attack helo flies gun runs with its chin gun and rockets.
+At wave 12, years later, the crew are Marines. Same gameplay, new look: guard towers with machine guns, barrier walls, mortar pits, a sandbagged firebase and hostile fighters. Wave 20 brings sniper nests and howitzers. Wave 25 adds a full perimeter and a Third Platoon. From wave 30 an attack helo flies gun runs with its chin gun and rockets.
 
 Play: https://delta2oscar.github.io/coin-keep/
 
@@ -32,6 +32,12 @@ Play: https://delta2oscar.github.io/coin-keep/
 - Artillery range is 1000 (was 600), or 1450 / 1650 with Howitzers I / II (was 1150 / 1350). Guard towers: riflemen 570 (was 380), fire gunners 630 (was 420), tower MG 660 (was 440).
 - 1st Platoon / Neighborhood Crew rifles 380 (was 290) and MG 420 (was 320). 2nd and Third Platoon rifles 430 (was 330) and MG 470 (was 360). If anyone in a squad can hit a target, the whole squad fires, so troops at the back of a big blob are not left standing idle.
 - The Attack Helo can target trucks anywhere, including off-screen, even if only one is left. The HUD shows "Ready" when it is not counting down, and the timer no longer sticks at 1s.
+
+
+## v9 – Trademark-safe names, finale aircraft, MAGTF reinforcements
+- Backyard fire upgrades are now Water Blaster, Hydro Blaster Max and Water Shed (no Super Soaker names). Marine walls are Barrier Walls (no HESCO).
+- Waves 38–40: Heavy-Lift Helos, Stealth Fighters and Tiltrotors have more detailed silhouettes, ground shadows, rotor or afterburner motion, and dust downwash when landing troops. Generic names only.
+- Each tiltrotor and heavy-lift insertion refills 2nd and Third Platoon, adds a 4th Platoon and a Weapons Platoon, and tops up the QRF. A full MAGTF on the field is 80–120+ Marines plus air strikes, so the finale is one-sided. Extra teams reset on a new run and save/load with the rest of the army.
 
 ## 2.5D look test
 
