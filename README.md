@@ -32,3 +32,10 @@ Play: https://delta2oscar.github.io/coin-keep/
 - Artillery range is 1000 (was 600), or 1450 / 1650 with Howitzers I / II (was 1150 / 1350). Guard towers: riflemen 570 (was 380), fire gunners 630 (was 420), tower MG 660 (was 440).
 - 1st Platoon / Neighborhood Crew rifles 380 (was 290) and MG 420 (was 320). 2nd and Third Platoon rifles 430 (was 330) and MG 470 (was 360). If anyone in a squad can hit a target, the whole squad fires, so troops at the back of a big blob are not left standing idle.
 - The Attack Helo can target trucks anywhere, including off-screen, even if only one is left. The HUD shows "Ready" when it is not counting down, and the timer no longer sticks at 1s.
+
+## 2.5D look test
+
+A separate visual test of a tilted, 2.5D look. The live game above is unchanged, and this page uses its own save keys so it cannot overwrite a real run.
+
+- Test: https://delta2oscar.github.io/coin-keep/test25d/
+- Jump to a busy late-game scene: https://delta2oscar.github.io/coin-keep/test25d/?wave=33
