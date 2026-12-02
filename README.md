@@ -2,7 +2,7 @@
 
 A small original browser game (formerly "Coin Keep"). It starts in the backyard: lead your crew of neighborhood kids with foam-dart blasters, grab the coins rival kids drop, and spend them on green pads for more kids, treehouse lookouts, box fences, water-balloon launchers, water blasters and blanket-fort upgrades.
 
-At wave 12, years later, the crew are Marines. Same gameplay, new look: guard towers with machine guns, barrier walls, mortar pits, a sandbagged firebase and hostile fighters. Wave 20 brings sniper nests and howitzers. Wave 25 adds a full perimeter and a Third Platoon. From wave 30 an attack helo flies gun runs with its chin gun and rockets.
+At wave 12, years later, the crew are Marines. Same gameplay, new look: guard towers with machine guns, barrier walls, mortar pits, a sandbagged firebase and hostile fighters. Wave 20 brings sniper nests and howitzers. Wave 25 adds a full perimeter and a 3rd Platoon. From wave 30 an attack helo flies gun runs with its chin gun and rockets.
 
 Play: https://delta2oscar.github.io/coin-keep/
 
@@ -19,7 +19,7 @@ Play: https://delta2oscar.github.io/coin-keep/
 
 ## v6 – Bully, truck, supply, platoon collection, QRF finale
 - Backyard giants are a hooded Big Bully (same telegraphed slam). From wave 12 the giant is an insurgent pickup: it drives in, stops at range, aims a red circle, then lobs a satchel. Kill it before it stops to prevent the throw; wrecking it sets off a blast that hurts nearby enemies.
-- Marine-phase loot is supply crates stacked on your back; the counter reads Supply. Backyard loot stays coins / bottle caps. Crew from the Neighborhood Crew, 2nd Platoon and Third Platoon pick up nearby drops and send them to you. Pickup and spend sounds are soft metallic clinks, not arcade beeps.
+- Marine-phase loot is supply crates stacked on your back; the counter reads Supply. Backyard loot stays coins / bottle caps. Crew from the Neighborhood Crew, 2nd Platoon and 3rd Platoon pick up nearby drops and send them to you. Pickup and spend sounds are soft metallic clinks, not arcade beeps.
 - Waves 38–40 bring a QRF / MAGTF finale: strike and stealth fighters, tiltrotors and heavy-lift helos dropping Marines, with the attack helo still on station. Wave 40 ends on a victory screen (Endless mode or title). Aircraft are generic silhouettes and names only (Strike Fighter, Stealth Fighter, Tiltrotor, Heavy-Lift Helo).
 
 ## v7 – QRF fighter art
@@ -30,14 +30,21 @@ Play: https://delta2oscar.github.io/coin-keep/
 - Insurgent trucks no longer loiter off the edge of the map. They drive in and park on a ring around the firebase (about 220 world units out), inside the perimeter and in range of your mortars and towers. If they get hung up on a wall they push through. Reloading a mid-wave save snaps any off-map trucks into that ring.
 - Truck satchels deal 45% less damage than before (55% of the old slam) and land a little off-target. The red telegraph is unchanged, so they still look dangerous, but they rarely wipe a squad. Big Bully slams are unchanged.
 - Artillery range is 1000 (was 600), or 1450 / 1650 with Howitzers I / II (was 1150 / 1350). Guard towers: riflemen 570 (was 380), fire gunners 630 (was 420), tower MG 660 (was 440).
-- 1st Platoon / Neighborhood Crew rifles 380 (was 290) and MG 420 (was 320). 2nd and Third Platoon rifles 430 (was 330) and MG 470 (was 360). If anyone in a squad can hit a target, the whole squad fires, so troops at the back of a big blob are not left standing idle.
+- 1st Platoon / Neighborhood Crew rifles 380 (was 290) and MG 420 (was 320). 2nd and 3rd Platoon rifles 430 (was 330) and MG 470 (was 360). If anyone in a squad can hit a target, the whole squad fires, so troops at the back of a big blob are not left standing idle.
 - The Attack Helo can target trucks anywhere, including off-screen, even if only one is left. The HUD shows "Ready" when it is not counting down, and the timer no longer sticks at 1s.
 
 
 ## v9 – Trademark-safe names, finale aircraft, MAGTF reinforcements
 - Backyard fire upgrades are now Water Blaster, Hydro Blaster Max and Water Shed (no Super Soaker names). Marine walls are Barrier Walls (no HESCO).
 - Waves 38–40: Heavy-Lift Helos, Stealth Fighters and Tiltrotors have more detailed silhouettes, ground shadows, rotor or afterburner motion, and dust downwash when landing troops. Generic names only.
-- Each tiltrotor and heavy-lift insertion refills 2nd and Third Platoon, adds a 4th Platoon and a Weapons Platoon, and tops up the QRF. A full MAGTF on the field is 80–120+ Marines plus air strikes, so the finale is one-sided. Extra teams reset on a new run and save/load with the rest of the army.
+- Each tiltrotor and heavy-lift insertion refills 2nd and 3rd Platoon, adds a 4th Platoon and a Weapons Platoon, and tops up the QRF. A full MAGTF on the field is 80–120+ Marines plus air strikes, so the finale is one-sided. Extra teams reset on a new run and save/load with the rest of the army.
+
+
+## v11 – 3rd Platoon, cheaper repairs, every squad gathers supply
+- The wave-25 team is labeled **3rd Platoon** everywhere (HUD, banners, pads), matching 1st, 2nd and 4th.
+- Rebuilding a destroyed wall or guard tower costs 12 (was 22). Rebuilding a mortar pit costs 24 (was 45). First-time builds and the upgrade ladder are unchanged.
+- Repairing the Full Perimeter / Backyard Fence is 16 (was 30). After a tower or mortar is fully upgraded, reinforcing / repairing it is 24 / 16 (was 45 / 30). Late box-fence / barrier wall repairs (level 4+) are 16 (were 26–45). After the firebase or blanket fort is fully upgraded, that pad stays as a 16-supply repair that restores its HP.
+- Every friendly — 1st Platoon / Neighborhood Crew, 2nd, 3rd, 4th, Weapons and QRF — picks up coins or supply crates within about 200 pixels and sends them to your stack. Between waves (or when no enemies are close), idle troops walk over leftover drops and gather them for you. Anything still on the ground in the last two seconds of the countdown flies in on its own.
 
 ## 2.5D look test
 
