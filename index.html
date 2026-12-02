@@ -408,17 +408,17 @@ function mkEnemy(type,x,y){const w=G.wave;const e={type,x,y,cd:rnd(.3,1.2),tgt:n
  if(w>8){e.hp*=1+(w-8)*.08*(1+.15*(G.klvl-1));if(type==='b')e.r=34+Math.min(16,(w-8)*1.5);}
  if(w>20)e.hp*=1+(w-20)*.06;
  if (w > 25) { e.hp *= 1 + (w - 25) * LATE_HP; e.dmg *= 1 + (w - 25) * 0.04; }
- if(w>30)e.hp*=1+(w-30)*.06;if(type==='b'&&MAR()){e.r=38;e.spd=30;e.hp*=1.12;e.truck=1;}if(w>=38&&w<=40&&G&&!G.endless)e.hp*=.32;
+ if(w>30)e.hp*=1+(Math.min(w,40)-30)*.025+Math.max(0,w-40)*.06;if(type==='b'&&MAR()){e.r=38;e.spd=30;e.hp*=1.12;e.truck=1;}if(w>=38&&w<=40&&G&&!G.endless)e.hp*=.32;
  e.maxHp=e.hp;if(G&&G.running)G.hpSpawned=(G.hpSpawned||0)+e.hp;return e;}
 
 function startWave(){G.wave++;const w=G.wave;G.state='fight';if(w>=NAMES.marineWave&&G.phase!=='mar'){G.phase='mar';G.trans=4.5;AU.p('sting');AU.setPhase('mar');}AU.p('wave',null,null,G.phase==='mar');AU.setMood('fight');
  unlockSites(w,w===1);
  if(w===2){G.pads.push({x:-68,y:92,type:'fire',cost:40,paid:0,payT:0,pulse:0,born:G.t});addText(-68,50,N('forge')+'!','#ffb347',18);}
  if(w===5){G.pads.push({x:68,y:92,type:'keepUp',cost:KEEP_COST[0],paid:0,payT:0,pulse:0,born:G.t});addText(68,50,N('keepUp')+'!','#ffe48a',18);}
- const q=[];const kx=1+.25*(G.klvl-1);const g=3+w*2+Math.floor(w*w*.15)+(w>8?Math.floor((w-8)*1.5*kx):0)+(w>30?(w-30)*3:0)+(w>=38&&w<=40&&!G.endless?22+(w-38)*12:0),r=(w>=3?(w-2)*2+Math.floor(w/4):0)+(w>8?Math.floor((w-8)*.8*kx):0),b=w>8?1+(w%2===0?1:0)+Math.floor((w-8)/6)+Math.floor((G.klvl-1)/2):(w%4===0?1+Math.floor((w-4)/8):0);
+ const q=[];const kx=1+.25*(G.klvl-1);const g=3+w*2+Math.floor(w*w*.15)+(w>8?Math.floor((w-8)*1.5*kx):0)+(w>30?(w<=37?(w-30):(w-30)*3):0)+(w>=38&&w<=40&&!G.endless?22+(w-38)*12:0),r=(w>=3?(w-2)*2+Math.floor(w/4):0)+(w>8?Math.floor((w-8)*.8*kx):0),b=w>8?1+(w%2===0?1:0)+Math.floor((w-8)/6)+Math.floor((G.klvl-1)/2):(w%4===0?1+Math.floor((w-4)/8):0);
  for(let i=0;i<g;i++)q.push('g');for(let i=0;i<r;i++)q.splice(Math.floor(Math.random()*(q.length+1)),0,'r');
  for(let i=0;i<b;i++)q.splice(Math.floor(q.length*(.4+.5*i/Math.max(1,b))),0,'b');
- if (w > 20) for (let i = 0; i < Math.floor((w - 20) / 4); i++) q.splice(Math.floor(q.length * rnd(0.3, 0.9)), 0, "b");
+ if (w > 20) for (let i = 0; i < Math.floor((w - 20) / 4); i++) q.splice(Math.floor(q.length * rnd(0.3, 0.9)), 0, "b"); if(w>=30&&w<=37){let n=q.filter(t=>t==='b').length;while(n>5){const i=q.lastIndexOf('b');if(i<0)break;q.splice(i,1);n--;}}
  G.queue=q;G.spawnT=G.trans>0?3:.5;G.edge=Math.floor(Math.random()*3);G.edgeN=0;
  showBanner(b?'Wave '+w+' - a '+N('giant')+' approaches!':'Wave '+w);if(w===20)unlockElite();if(w===11)unlockBrigade();if(w===25)raisePerimeter();if(w===NAMES.thirdWave)unlockThird();if(w===NAMES.heloWave)unlockHelo();if(w===NAMES.qrfWave)unlockQrf();}
 function spawnOne(type){const h=G.hero;const hw=W/SC/2+50,hh=H/SC/2+50;
@@ -1537,6 +1537,86 @@ function drawQrfLabels(top){
  if(G.qrf.troops.brig.length)bits.push('QRF '+G.qrf.troops.brig.length);
  const th=bits.join(' · ')||'QRF';ctx.strokeText(th,12,yy);ctx.fillStyle='#9fd0ff';ctx.fillText(th,12,yy);
 }
+// ===== V10: trucks stay outside intact walls, no ghosting, calmer waves 31-37 =====
+// Park ring is 70px outside the Full Perimeter (or 340 from the keep before wave 25).
+// Trucks never set e.ghost and no longer skip wall collision. Satchel damage stays at TRUCK_DMG.
+const TRUCK_STANDOFF=70,TRUCK_PARK_OPEN=340,TRUCK_WALL_DMG=0.4;
+function truckOutsidePerim(e){
+ if(!G.perimOn)return true;
+ return Math.abs(e.x)>=PER.x+20||e.y<=PER.t-20||e.y>=PER.b+20;
+}
+function truckParkPt(e){
+ const K=G.keep,dx=e.x-K.x,dy=e.y-K.y,raw=Math.hypot(dx,dy);
+ if(raw<1e-6){
+  if(!G.perimOn)return {x:K.x,y:K.y-TRUCK_PARK_OPEN};
+  return {x:K.x,y:PER.t-TRUCK_STANDOFF};
+ }
+ const ux=dx/raw,uy=dy/raw;
+ if(!G.perimOn)return {x:K.x+ux*TRUCK_PARK_OPEN,y:K.y+uy*TRUCK_PARK_OPEN};
+ const ox=PER.x+TRUCK_STANDOFF,ot=PER.t-TRUCK_STANDOFF,ob=PER.b+TRUCK_STANDOFF;
+ let t=1e9;
+ if(ux>1e-6)t=Math.min(t,(ox-K.x)/ux);
+ else if(ux<-1e-6)t=Math.min(t,(-ox-K.x)/ux);
+ if(uy>1e-6)t=Math.min(t,(ob-K.y)/uy);
+ else if(uy<-1e-6)t=Math.min(t,(ot-K.y)/uy);
+ if(!isFinite(t)||t>1e8)t=ox;
+ let x=K.x+ux*t,y=K.y+uy*t;
+ x=clamp(x,-MAP+40,MAP-40);y=clamp(y,-MAP+40,MAP-40);
+ return {x,y};
+}
+function truckParked(e){
+ const p=truckParkPt(e),d=Math.hypot(e.x-p.x,e.y-p.y);
+ if(d<=18)return true;
+ // Blocked by an intact wall on the way in (inner walls before the perimeter, or the perimeter itself)
+ if(e.block&&truckOutsidePerim(e))return true;
+ return false;
+}
+function settleTruck(e){
+ if(!e||!e.truck||e.hp<=0)return;
+ const off=Math.abs(e.x)>MAP-20||Math.abs(e.y)>MAP-20;
+ if(off||(G.perimOn&&!truckOutsidePerim(e))){const p=truckParkPt(e);e.x=p.x;e.y=p.y;e.kx=0;e.ky=0;e.ghost=0;}
+ e.x=clamp(e.x,-MAP+20,MAP-20);e.y=clamp(e.y,-MAP+20,MAP-20);
+}
+function clampTrucks(){
+ if(!G||!G.enemies)return;
+ for(const e of G.enemies){
+  if(!e.truck||e.hp<=0)continue;
+  if(!truckOutsidePerim(e)||!truckParked(e)){const p=truckParkPt(e);e.x=p.x;e.y=p.y;}
+  e.stopped=1;e.ghost=0;e.stuckT=0;
+ }
+}
+function updateBoss(e,t,dx,dy,dist,dt,reach){
+ if(e.slam){
+  if(e.truck&&t){const d=Math.hypot(t.x-e.x,t.y-e.y)||1,off=Math.min(d,340);
+   const tx=(t.x-e.x)/d*off+(e.slam.mx||0),ty=(t.y-e.y)/d*off+(e.slam.my||0);
+   e.slam.ox+=(tx-e.slam.ox)*Math.min(1,dt*2.8);
+   e.slam.oy+=(ty-e.slam.oy)*Math.min(1,dt*2.8);}
+  e.slam.x=e.x+e.slam.ox;e.slam.y=e.y+e.slam.oy;e.slam.t-=dt;
+  if(e.slam.t<=0){doSlam(e);if(e.truck){G.booms.push({x:e.slam.x,y:e.slam.y,r:e.slam.r,t:0,big:1});puff(e.slam.x,e.slam.y-8,'#ff7a1a',16,260);puff(e.slam.x,e.slam.y-8,'#555',8,140);}e.slam=null;}
+  return;
+ }
+ if(e.truck){
+  if(e.stopped&&truckOutsidePerim(e)){e.ghost=0;e.stuckT=0;}
+  else if(truckParked(e)||(e.block&&truckOutsidePerim(e))){e.stopped=1;e.ghost=0;e.stuckT=0;}
+  else{
+   e.stopped=0;e.ghost=0;
+   if(e.block)e.stuckT=(e.stuckT||0)+dt;else e.stuckT=0;
+   const g=truckParkPt(e),dxg=g.x-e.x,dyg=g.y-e.y,mg=Math.hypot(dxg,dyg)||1;
+   const sp=e.spd*(mg>80?1.7:1);
+   e.x+=dxg/mg*sp*dt;e.y+=dyg/mg*sp*dt;e.walk+=dt*8;
+  }
+ }else if(dist>reach){const sp=e.spd;e.x+=dx/dist*sp*dt;e.y+=dy/dist*sp*dt;e.walk+=dt*10;}
+ if(Math.abs(dx)>4)e.face=dx>0?1:-1;
+ e.slamCD-=dt;
+ const can=e.truck?e.stopped:dist<((t&&t.r)||12)+e.r+90;
+ if(e.slamCD<=0&&can&&dist>1){
+  const off=e.truck?Math.min(dist,340):Math.min(dist,70);
+  let sox=dx/dist*off,soy=dy/dist*off,mx=0,my=0;
+  if(e.truck){mx=rnd(-TRUCK_SCATTER,TRUCK_SCATTER);my=rnd(-TRUCK_SCATTER,TRUCK_SCATTER);sox+=mx;soy+=my;}
+  e.slam={ox:sox,oy:soy,x:e.x+sox,y:e.y+soy,r:115*e.r/34,t:1.05,max:1.05,bag:e.truck?1:0,mx,my};
+  e.slamCD=rnd(3,3.8);AU.p('warn',e.x,e.y);
+ }
+}
 
 // ---------- update ----------
 function update(dt){if(G.winOpen)return;G.t+=dt;const h=G.hero;
@@ -1587,9 +1667,9 @@ function update(dt){if(G.winOpen)return;G.t+=dt;const h=G.hero;
    if(dist<=reach+1&&e.cd<=0){e.cd=e.rate;
     if(e.type==='r'){const sp=270;AU.p('eshot',e.x,e.y);G.eshots.push({x:e.x,y:e.y-18,vx:dx/dist*sp,vy:dy/dist*sp,dmg:e.dmg,life:1.6});}
     else{hurt(t,e.dmg);e.atk=.2;if(t.isTower||t.isKeep)t.hurt=.15;}}}
-  e.x+=e.kx*dt;e.y+=e.ky*dt;e.kx*=Math.pow(.01,dt);e.ky*=Math.pow(.01,dt);e.atk=Math.max(0,(e.atk||0)-dt);
+  e.x+=e.kx*dt;e.y+=e.ky*dt;e.kx*=Math.pow(.01,dt);e.ky*=Math.pow(.01,dt);if(e.truck)settleTruck(e);e.atk=Math.max(0,(e.atk||0)-dt);
   // collisions with structures
-  e.block=null;if(!(e.truck&&e.ghost)){for(const wl of G.walls)if(!wl.down&&pushOutRect(e,wl))e.block=wl;}
+  e.block=null;for(const wl of G.walls)if(!wl.down&&pushOutRect(e,wl))e.block=wl;
   pushOutCircle(e,G.keep,G.keep.r-4);for(const tw of G.towers)pushOutCircle(e,tw,tw.r);
   if(e.block&&e.type!=='b'&&e.tgt!==e.block){if(e.cd<=0&&e.type==='g'){e.cd=e.rate;e.block.hp-=e.dmg;e.block.hurt=.15;e.atk=.2;}
    else if(e.type==='r'&&dist>reach&&e.cd<=0){e.cd=e.rate;e.block.hp-=e.dmg*.7;e.block.hurt=.15;}}
@@ -1657,10 +1737,10 @@ function doSlam(e){const s=e.slam;s.x=e.x+s.ox;s.y=e.y+s.oy;G.shake=12;AU.p('sla
  const mul=e.truck?TRUCK_DMG:1;
  const h=G.hero;if(d2(h,s)<(s.r+h.r)**2)hurt(h,e.dmg*mul);
  for(const so of G.soldiers){if(d2(so,s)<(s.r+so.r)**2){hurt(so,18*mul);const dx=so.x-s.x,dy=so.y-s.y,m=Math.hypot(dx,dy)||1;so.kx+=dx/m*420;so.ky+=dy/m*420;}}
- for(const wl of G.walls)if(!wl.down&&circleRect(s.x,s.y,s.r,wl)){wl.hp-=90*mul;wl.hurt=.2;}
+ for(const wl of G.walls)if(!wl.down&&circleRect(s.x,s.y,s.r,wl)){wl.hp-=90*(e.truck?TRUCK_WALL_DMG:mul);wl.hurt=.2;}
  for (const b of allBrig()) if (d2(b, s) < (s.r + b.r) ** 2) hurt(b, 18*mul);
- for(const t of G.towers)if(d2(t,s)<(s.r+t.r)**2){t.hp-=70*mul;t.hurt=.2;}
- if(d2(G.keep,s)<(s.r+G.keep.r)**2)hurt(G.keep,70*mul);}
+ for(const t of G.towers)if(d2(t,s)<(s.r+t.r)**2){t.hp-=70*(e.truck?TRUCK_WALL_DMG:mul);t.hurt=.2;}
+ if(d2(G.keep,s)<(s.r+G.keep.r)**2)hurt(G.keep,70*(e.truck?TRUCK_WALL_DMG:mul));}
 
 function gameOver(msg){if(G.over)return;G.over=true;AU.p('lose');AU.setMood('over');AU.rotorOff();clearSave();if(G.wave>best){best=G.wave;try{localStorage.setItem('coinkeep_best',best)}catch(_){}}
  setTimeout(()=>{G.running=false;$('overTitle').textContent=msg;$('overTxt').innerHTML='You reached <b>wave '+G.wave+'</b> with '+G.kills+' kills.<br>Best: <b>wave '+best+'</b>';$('over').classList.remove('hidden');},1100);}
@@ -2107,7 +2187,7 @@ function autoBuild(rp){for(let it=0;it<40;it++)for(const p of G.pads.slice()){if
  padComplete(p);}}
 function debugSkip(w,o){o=o||{};if(!G.running)start(true);for(let k=G.wave;k<w-1;k++){startWave();G.queue=[];G.enemies=[];if(o.build)autoBuild();}
  G.trans=0;G.bq=[];G.bannerT=0;G.state='count';G.countT=o.count!=null?o.count:1.2;G.coins+=o.coins||0;G.hint=0;if(o.build)autoBuild();}
-window.__ck={get G(){return G},start:()=>start(true),snapshot,restoreGame,readSave,autosave,clearSave,AU,SET,continueGame,toTitle,openTut,store,makeAudio,skip:debugSkip,build:autoBuild,step:(n,dt)=>{for(let i=0;i<n;i++){update(dt||1/60);if(G.over)break;}},heloNow:()=>{if(G.helo&&G.helo.st==='wait')G.helo.cd=0;},qrfNow:()=>{if(!G.qrf||!G.qrf.on)unlockQrf(true);if(G.qrf){G.qrf.jetCd=0;G.qrf.tiltCd=0;G.qrf.liftCd=0;}},winNow:()=>{G.wave=NAMES.winWave;G.endless=0;G.queue=[];G.enemies=[];maybeVictory();},spawn:(ty,x,y)=>{const e=mkEnemy(ty,x,y);if(x!=null){e.x=x;e.y=y;}G.enemies.push(e);return e;},drop:dropCoins,qrfMarine:addQrfMarine,dropFriendly,friendCount,showWin,unlockQrf,N};
+window.__ck={get G(){return G},start:()=>start(true),snapshot,restoreGame,readSave,autosave,clearSave,AU,SET,continueGame,toTitle,openTut,store,makeAudio,skip:debugSkip,build:autoBuild,step:(n,dt)=>{for(let i=0;i<n;i++){update(dt||1/60);if(G.over)break;}},heloNow:()=>{if(G.helo&&G.helo.st==='wait')G.helo.cd=0;},qrfNow:()=>{if(!G.qrf||!G.qrf.on)unlockQrf(true);if(G.qrf){G.qrf.jetCd=0;G.qrf.tiltCd=0;G.qrf.liftCd=0;}},winNow:()=>{G.wave=NAMES.winWave;G.endless=0;G.queue=[];G.enemies=[];maybeVictory();},spawn:(ty,x,y)=>{const e=mkEnemy(ty,x,y);if(x!=null){e.x=x;e.y=y;}G.enemies.push(e);return e;},drop:dropCoins,qrfMarine:addQrfMarine,dropFriendly,friendCount,showWin,unlockQrf,N,startWave,mkEnemy,clampTrucks,PER,TRUCK_STANDOFF,TRUCK_PARK_OPEN,TRUCK_DMG,TRUCK_PARK};
 
 })();
 </script>
