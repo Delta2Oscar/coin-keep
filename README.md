@@ -46,6 +46,12 @@ Play: https://delta2oscar.github.io/coin-keep/
 - Repairing the Full Perimeter / Backyard Fence is 16 (was 30). After a tower or mortar is fully upgraded, reinforcing / repairing it is 24 / 16 (was 45 / 30). Late box-fence / barrier wall repairs (level 4+) are 16 (were 26–45). After the firebase or blanket fort is fully upgraded, that pad stays as a 16-supply repair that restores its HP.
 - Every friendly — 1st Platoon / Neighborhood Crew, 2nd, 3rd, 4th, Weapons and QRF — picks up coins or supply crates within about 200 pixels and sends them to your stack. Between waves (or when no enemies are close), idle troops walk over leftover drops and gather them for you. Anything still on the ground in the last two seconds of the countdown flies in on its own.
 
+## v12 – Flat Marine prices, new military soundtrack, victory screen
+- Recruiting Marines now costs the same every time: **6** per 1st Platoon / Neighborhood Crew Marine, **30** per 2nd Platoon Marine, **35** per 3rd Platoon Marine. The old price climb is gone (it reached 16, 86 and 99 late in a run), and old saves load with the flat prices. A squad that is full shows **FULL** on its pad, the pad never takes supply, and anything already paid in is returned.
+- Wave 38+ reinforcements (tiltrotors and heavy-lift helos refilling 2nd / 3rd Platoon, standing up 4th and Weapons Platoon, topping up the QRF) never touch your supply total.
+- New background music: an original, drum-driven military groove generated live with WebAudio (kick pair, tom run, snare cadence and rolls, low brass stabs, drone, fanfare horns). Backyard and Marine phases have their own tempo and key; the same mute and volume settings apply.
+- Winning wave 40 now shows a VICTORY scene: Marines in the game's own sprite style cheering with rifles raised, a flag, fireworks and confetti, with kills, time and Marines-standing stats and a short victory fanfare. Endless Mode and Title Screen buttons are unchanged.
+
 ## 2.5D look test
 
 A separate visual test of a tilted, 2.5D look. The live game above is unchanged, and this page uses its own save keys so it cannot overwrite a real run.
